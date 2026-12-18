@@ -24,6 +24,8 @@ get_routes() {
 
 get_maintained 'us-zenlayer-1-mnt' > /tmp/zenlayer.txt || echo 'failed'
 get_routes 'AS21859' >> /tmp/zenlayer.txt || echo 'failed'
+get_routes 'AS62610' >> /tmp/zenlayer.txt || echo 'failed'
+get_routes 'AS4229' >> /tmp/zenlayer.txt || echo 'failed'
 
 # save ipv4
 grep -v ':' /tmp/zenlayer.txt | grep -v "0.0.0.0" > /tmp/zenlayer-ipv4.txt
