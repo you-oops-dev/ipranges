@@ -6,11 +6,11 @@ set -x
 
 # get from Autonomous System
 get_routes() {
-    whois -h riswhois.ripe.net -- "-i origin $1" | rg '^route' | awk '{ print $2; }'
-    whois -h whois.radb.net -- "-i origin $1" | rg '^route' | awk '{ print $2; }'
-    whois -h rr.ntt.net -- "-i origin $1" | rg '^route' | awk '{ print $2; }'
-    whois -h whois.rogerstelecom.net -- "-i origin $1" | rg '^route' | awk '{ print $2; }'
-    whois -h whois.bgp.net.br -- "-i origin $1" | rg '^route' | awk '{ print $2; }'
+    timeout 30 whois -h riswhois.ripe.net -- "-i origin $1" | rg '^route' | awk '{ print $2; }'
+    timeout 30 whois -h whois.radb.net -- "-i origin $1" | rg '^route' | awk '{ print $2; }'
+    timeout 30 whois -h rr.ntt.net -- "-i origin $1" | rg '^route' | awk '{ print $2; }'
+    timeout 30 whois -h whois.rogerstelecom.net -- "-i origin $1" | rg '^route' | awk '{ print $2; }'
+    timeout 30 whois -h whois.bgp.net.br -- "-i origin $1" | rg '^route' | awk '{ print $2; }'
 }
 
 dos2unix max/domain.txt

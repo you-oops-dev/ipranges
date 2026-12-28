@@ -12,7 +12,7 @@ name_list2=corbina
 curl --max-time 30 --retry-delay 3 --retry 10 -4s -# https://raw.githubusercontent.com/$NAME_ACCOUNT_GITHUB/ipranges/refs/heads/main/$name_list2/ipv4.txt.zst | zstd -d >> ${name_dir}/ipv4.txt
 # The company known as TM Beeline owns CDNvideo.
 name_list3=CDNvideo
-curl --max-time 30 --retry-delay 3 --retry 10 -4s -# https://raw.githubusercontent.com/$NAME_ACCOUNT_GITHUB/ipranges/refs/heads/main/$name_list2/ipv4.txt.zst | zstd -d >> ${name_dir}/ipv4.txt
+curl --max-time 30 --retry-delay 3 --retry 10 -4s -# https://raw.githubusercontent.com/$NAME_ACCOUNT_GITHUB/ipranges/refs/heads/main/$name_list3/ipv4.txt.zst | zstd -d >> ${name_dir}/ipv4.txt
 # sorting address
 sort -t. -k1,1n -k2,2n -k3,3n -k4,4n ${name_dir}/ipv4.txt | uniq | sponge ${name_dir}/ipv4.txt
 
