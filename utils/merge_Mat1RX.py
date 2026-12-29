@@ -6,10 +6,12 @@ import netaddr
 def split_generator(obj, buf):
     while True:
         a = obj.readlines(buf)
-        if a != []:
-            yield a
-        else:
+        if not a:
             break
+        lines = [line.strip() for line in a]
+        lines = [line for line in lines if line]
+        if lines:
+            yield lines
 
 
 def preres_generator(obj):
