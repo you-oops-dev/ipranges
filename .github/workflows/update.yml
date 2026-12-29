@@ -206,7 +206,7 @@ jobs:
             set -x
             find . -name downloader-all.sh | sort -h | while IFS= read -r f; do
                 echo "Executing $f..."
-                timeout --foreground 300 bash "$f" || echo "FAILED (exit $?): $f"
+                timeout --foreground 3600 bash "$f" || echo "FAILED (exit $?): $f"
               done
 
       - name: Protection against empty files (multiple sheets in a single sheet that is compressed). If one such file is found, no changes will be committed to the repository. Finishing with code 1. Error code for the repository author.
